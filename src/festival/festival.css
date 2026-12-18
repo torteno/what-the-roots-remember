@@ -1,0 +1,82 @@
+/* ============================================================
+   THE SILVER FESTIVAL — HUD programme, tasting plate, note board, mini game chrome, class standings
+   Built on the design tokens in src/ui/styles.css.
+   ============================================================ */
+
+/* ---------- the programme (left, under the two bars) ---------- */
+.ff-prog {
+  position: fixed; left: 24px; top: 196px; width: 260px; z-index: var(--z-hud); pointer-events: none;
+  padding: 12px 14px 13px; border-radius: 12px;
+  background: linear-gradient(160deg, rgba(13, 18, 18, 0.72), rgba(8, 10, 12, 0.6)); border: 1px solid rgba(165, 243, 252, 0.18);
+  box-shadow: 0 18px 40px -22px #000; font-family: var(--font-ui); color: var(--text);
+  opacity: 0; transform: translateX(-14px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.ff-prog.show { opacity: 1; transform: none; }
+.ff-prog.quiet { opacity: 0; transition-duration: 0.35s; }
+.ff-prog .t { font-family: var(--font-title); font-size: 0.64rem; letter-spacing: 0.3em; color: var(--silver-glow); text-transform: uppercase; display: flex; justify-content: space-between; }
+.ff-prog .by { font-family: var(--font-story); font-style: italic; font-size: 0.74rem; color: var(--muted); margin: 2px 0 8px; }
+.ff-prog ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.ff-prog li { display: grid; grid-template-columns: 15px 1fr auto; gap: 9px; align-items: center; font-size: 0.82rem; line-height: 1.25; color: rgba(239, 232, 219, 0.86); transition: color 0.4s, opacity 0.4s; }
+.ff-prog li i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(165, 243, 252, 0.5); box-sizing: border-box; position: relative; transition: background 0.4s, box-shadow 0.4s; }
+.ff-prog li .n { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ff-prog li.part i { background: linear-gradient(90deg, rgba(165, 243, 252, 0.75) 50%, transparent 50%); }
+.ff-prog li.done { color: rgba(239, 232, 219, 0.5); }
+.ff-prog li.done i { background: var(--silver-glow); box-shadow: 0 0 9px rgba(165, 243, 252, 0.7); border-color: transparent; }
+.ff-prog li.pop i { animation: ffPop 0.9s var(--ease); }
+.ff-prog li.secret { color: #a9d8c9; font-family: var(--font-story); font-style: italic; }
+.ff-prog li.secret i { border-color: rgba(127, 240, 220, 0.6); }
+.ff-prog li.secret.done i { background: var(--moss); box-shadow: 0 0 9px rgba(127, 240, 220, 0.6); }
+@keyframes ffPop { 0% { transform: scale(0.4); } 40% { transform: scale(1.7); } 100% { transform: none; } }
+@media (max-width: 760px), (max-height: 520px) {
+  .ff-prog { top: 156px; left: 12px; width: auto; padding: 8px 12px; }
+  .ff-prog .by, .ff-prog ul { display: none; }
+  .ff-prog .t { gap: 12px; }
+}
+@media (max-height: 520px) { .ff-prog { top: 138px; } }
+
+/* ---------- what you're holding ---------- */
+.ff-plate {
+  position: fixed; left: 24px; bottom: 122px; transform: translateY(14px); z-index: var(--z-hud); pointer-events: none;
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 999px;
+  background: rgba(8, 12, 11, 0.66); border: 1px solid rgba(var(--fc, 243, 196, 119), 0.34); backdrop-filter: blur(6px);
+  font-size: 0.82rem; color: var(--text); opacity: 0; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.ff-plate.show { opacity: 1; transform: none; }
+.ff-plate b { font-family: var(--font-title); font-weight: 600; letter-spacing: 0.06em; color: rgb(var(--fc, 243, 196, 119)); }
+.ff-plate .dots { display: flex; gap: 5px; }
+.ff-plate .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--fc, 243, 196, 119)); transition: background 0.4s, transform 0.4s; }
+.ff-plate .dots i.gone { background: rgba(255, 255, 255, 0.14); transform: scale(0.75); }
+
+/* ---------- mini game chrome extras (on top of the shared m2- stage) ---------- */
+.m2-root.ff-stage { background: radial-gradient(ellipse 95% 90% at 50% 52%, rgba(3, 6, 5, 0) 45%, rgba(2, 4, 4, 0.5) 88%, rgba(1, 2, 2, 0.75) 100%); }
+.ff-stage .m2-canvas { cursor: crosshair; }
+.ff-stage .m2-intro.gone { display: none; }
+.ff-drums .m2-banner { top: 26%; }
+.ff-drums .m2-call { top: 42%; }
+.ff-toss .m2-banner { top: 49%; }
+.ff-toss .m2-call { top: 69%; }
+.ff-tug .m2-call { top: 30%; }
+.ff-tug .m2-banner { top: 22%; }
+.ff-pads { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 14px; z-index: 4; pointer-events: none; }
+.ff-pads button {
+  pointer-events: auto; touch-action: none; min-width: 92px; height: 72px; border-radius: 18px; border: 1px solid rgba(var(--acc-rgb), 0.4);
+  background: rgba(12, 16, 14, 0.7); color: var(--text); font-family: var(--font-title); letter-spacing: 0.1em; font-size: 0.9rem;
+}
+.ff-pads button:active, .ff-pads button.on { background: rgba(var(--acc-rgb), 0.28); }
+
+/* ---------- the Gratitude Wall ---------- */
+.ff-note {
+  position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease);
+}
+.ff-note.show { opacity: 1; }
+.ff-note .paper {
+  width: min(420px, 84vw); padding: 34px 34px 26px; background: linear-gradient(170deg, #efe3c6, #d9c79f); color: #35281a; border-radius: 3px;
+  box-shadow: 0 30px 70px -20px #000, inset 0 0 60px rgba(120, 84, 40, 0.28); transform: rotate(-1.2deg); font-family: var(--font-story); font-size: 1.25rem; line-height: 1.5; text-align: center; text-wrap: balance;
+}
+.ff-note .paper .by { display: block; margin-top: 16px; font-style: italic; font-size: 0.95rem; opacity: 0.7; }
+.ff-note .paper::before { content: ''; position: absolute; left: 50%; top: 12px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #a9bccb 55%, #5f7383); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-prog, .ff-plate, .ff-lobby, .ff-note { transition-duration: 0.01s; }
+  .ff-prog li.pop i { animation: none; }
+}

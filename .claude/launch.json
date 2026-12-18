@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "minigames-overhaul",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--port", "5197", "--strictPort"],
+      "port": 5197
+    },
+    {
+      "name": "festival",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "sandbox/festival.vite.config.mjs", "--bypass-lock"],
+      "port": 5193
+    }
+  ]
+}

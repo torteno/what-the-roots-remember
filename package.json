@@ -1,0 +1,31 @@
+{
+  "name": "what-the-roots-remember",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "What the Roots Remember - a bio-punk dystopian game based on the short story by Owen MacDonald",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "shot": "node scripts/shot.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "gsap": "^3.15.1",
+    "postprocessing": "^6.39.6",
+    "qrcode": "^1.5.4",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.9.18",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.187.0",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "~5.9",
+    "vite": "^8.4.2"
+  }
+}
